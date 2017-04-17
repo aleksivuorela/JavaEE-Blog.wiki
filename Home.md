@@ -1,1 +1,1 @@
-Welcome to the JavaEE-Blog wiki!
+[Dokumentaatio](https://github.com/aleksivuorela/JavaEE-Blog/wiki/Dokumentaatio)
