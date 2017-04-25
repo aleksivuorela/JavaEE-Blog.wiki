@@ -73,7 +73,13 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 
 ## Tietokantayhteystaso
 
-Toteutettu käyttäen JPA + MySQL... jotain juttua tähän...
+Tietokantayhteystaso hyödyntää Spring Data JPA:ta, jonka kyselynrakennusmekanismi parsii repositoriorajapinnan metodien nimien, parametrien ja palautusarvojen perusteella kyselyn jonka se ohjaa tietokantamoottorille. Kehykselle siis kerrotaan vain mitä pyyntöjä rajapinnan täytyy osata käsitellä ja se hoitaa loput. Osa kyselyistä on rakennettu itse ja annettu annotaatiolla repositorion hyödynnettäväksi.
+
+## Tietokanta
+
+Tietokantana toimii itse hostattu MySQL-tietokanta, jota on käytetty aikaisemmissakin kouluprojekteissa. Siellä on kaksi taulua, Users ja Posts, jotka on generoitu käyttämällä Hibernatea.
+
+Tallennetut salasanat on hashatty käyttämällä bcryptiä.
 
 ## Itsearviointi
 
