@@ -10,9 +10,29 @@ Spring Bootista löytyy suoraan tuki **Thymeleaf** view layerille. Käytimme sit
 * Thymeleafilla onnistui helposti _"master pagen"_ luominen (layout, jota käytetään kaikilla sivuilla ja josta löytyy perus kierrätettävät elementit kuten navigointi-valikko). JSP:llä master pagen luomisesta ei ole omaa kokemusta.
 * Thymeleafilla _"expression languagen"_ kirjoittaminen oli helppoa (esim. if-else lauseke, jolla näytetään joko login tai logout sen perusteella, onko käyttäjä kirjautunut). JSP:llä tästä ei ole juurikaan omaa kokemusta, mutta artikkeleiden perusteella se on huomattavasti jäljessä Thymeleafia.
 
-## Tietokantayhteystaso
+## Sovelluksen ajaminen
 
-TODO...
+1. Asennetaan tarvittavat riippuvuudet (mvn install)
+2. Avataan sovelluksen **entry point**: _BlogApplication.java_ (src/main/java/blog) ja valitaan Run (CTRL+F11 Eclipsessä)
+
+## Sovelluksen näkymät
+
+* **Home**
+  * Etusivulla näytetään kolme uusinta postia
+  * Sivupalkissa näytetään viiden uusimman postin otsikot
+  * Login/Register linkit näytetään yläpalkissa mikäli käyttäjä ei ole kirjautunut sisään
+
+* Login
+  * Lomake blogiin kirjautumiseen
+  * Näyttää viestin kirjautumisen onnistuessa/epäonnistuessa
+
+* Register
+  * Lomake uuden käyttäjän luomiseen MySQL-kantaan
+  * Näyttää viestin rekisteröitymisen onnistuessa/epäonnistuessa
+
+* Logout
+  * Kirjaa ulos käyttäjän
+  * Näytetään vain jos käyttäjä on kirjautuneena sisään
 
 ## Arkkitehtuuri
 
@@ -23,3 +43,7 @@ Services – hold the business logic. Often just call some repository method. Ex
 Repositories – implement the database CRUD operations (create / read / edit / delete) in the database for certain entity class (model). Examples: find post by id / delete post by id. Often provided by the framework (not written by hand).
 
 Models (entity classes) – holds the data about the application data. Examples: user, post, tag, …
+
+## Tietokantayhteystaso
+
+TODO...
