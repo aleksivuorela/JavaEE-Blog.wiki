@@ -62,6 +62,7 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
   * Esim: Luo uusi posti / editoi postia / poista posti
 
 **Repositories**
+
   * Toteuttaa tietokannan CRUD operaatiot (create / read / edit / delete) tiettyä Entiteettiä kohden
   * Näitä ei yleensä tehdä käsin, vaan ne tulevat frameworkiltä
   * Esim: Hae kaikki postit kannasta uusimmasta vanhimpaan
@@ -72,4 +73,14 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 
 ## Tietokantayhteystaso
 
-TODO...
+Toteutettu käyttäen JPA + MySQL... jotain juttua tähän...
+
+## Itsearviointi
+
+Käytimme harjoitustyössä laajasti kurssilla käsiteltyjä asioita. Sovellus noudattaa 3-tasoarkkitehtuuria ja hyviä käytäntöjä rakenteen suhteen. Sovellus sisältää:
+
+  * Tietokantayhteystason (JPA + MySQL)
+  * Sovelluslogiikan, joka on jaettu **controllereihin** (UI logiikka) ja **serviceihin** (Business logiikka)
+  * Käyttöliittymä on toteutettu käyttäen **Spring MVC:tä**
+
+Kurssilla käsiteltyjen asioiden lisäksi tutkimme ja käytimme harjoitustyössä myös paria uutta juttua: *Spring Boottia* sekä **Thymeleafia**. Näiden seikkojen perusteella antaisimme itsellemme työstä pisteitä akselilta **35-40p**.
