@@ -32,7 +32,7 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 * **Register**
   * Lomake uuden käyttäjän luomiseen MySQL-kantaan
   * Perus validoinnit eli vähintään 4 merkkiä pitkä tunnus ja salasana
-  * Salasanat *hashataan* tietokantaan
+  * Salasanat **hashataan** tietokantaan
   * Näyttää viestin rekisteröitymisen onnistuessa/epäonnistuessa
 
 * **Logout**
