@@ -12,7 +12,7 @@ Spring Bootista löytyy suoraan tuki **Thymeleaf** view layerille. Käytimme sit
 
 ## Sovelluksen ajaminen
 
-1. Asennetaan tarvittavat riippuvuudet (mvn install)
+1. Asennetaan tarvittavat riippuvuudet Mavenilla (mvn install)
 2. Avataan sovelluksen **entry point**: _BlogApplication.java_ (src/main/java/blog) ja valitaan Run (CTRL+F11 Eclipsessä)
 
 ## Sovelluksen näkymät
@@ -24,15 +24,23 @@ Spring Bootista löytyy suoraan tuki **Thymeleaf** view layerille. Käytimme sit
 
 * Login
   * Lomake blogiin kirjautumiseen
+  * Kirjautunut käyttäjä tallennetaan **sessioniin**
   * Näyttää viestin kirjautumisen onnistuessa/epäonnistuessa
 
 * Register
   * Lomake uuden käyttäjän luomiseen MySQL-kantaan
+  * Perus validoinnit eli vähintään 4 merkkiä pitkä tunnus ja salasana
   * Näyttää viestin rekisteröitymisen onnistuessa/epäonnistuessa
 
 * Logout
   * Kirjaa ulos käyttäjän
   * Näytetään vain jos käyttäjä on kirjautuneena sisään
+
+* View / Create / Edit / Delete Posts (CRUD operaatiot)
+  * Kirjautumaton käyttäjä voi **katsella** kaikkia posteja (Posts)
+  * Kirjautunut käyttäjä voi **luoda** uuden postin (Create Post), joka tallennetaan tietokantaan
+  * Kirjautunut käyttäjä voi **muokata**/**poistaa** vain _omia_ postejaan
+  * Luonti/muokkaus-lomakkeelta escapetaan HTML-tagit pois
 
 ## Arkkitehtuuri
 
