@@ -63,12 +63,12 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 
 **Repositories**
 
-  * Toteuttaa tietokannan CRUD operaatiot (create / read / edit / delete) tiettyä Entiteettiä kohden
+  * Toteuttaa tietokannan CRUD operaatiot (_create / read / edit / delete_) tiettyä Entiteettiä kohden
   * Näitä ei yleensä tehdä käsin, vaan ne tulevat frameworkiltä
   * Esim: Hae kaikki postit kannasta uusimmasta vanhimpaan
 
 **Models**
-  * Pitävät sisällään tietoa sovelluksesta
+  * Luokkia, jotka pitävät sisällään tietoa sovelluksesta
   * Esim: User, Post
 
 ## Tietokantayhteystaso
