@@ -83,4 +83,4 @@ Käytimme harjoitustyössä laajasti kurssilla käsiteltyjä asioita. Sovellus n
   * Sovelluslogiikan, joka on jaettu **controllereihin** (UI logiikka) ja **serviceihin** (Business logiikka)
   * Käyttöliittymä on toteutettu käyttäen **Spring MVC:tä**
 
-Kurssilla käsiteltyjen asioiden lisäksi tutkimme ja käytimme harjoitustyössä myös paria uutta juttua: *Spring Boottia* sekä **Thymeleafia**. Näiden seikkojen perusteella antaisimme itsellemme työstä pisteitä akselilta **35-40p**.
+Kurssilla käsiteltyjen asioiden lisäksi tutkimme ja käytimme harjoitustyössä myös paria uutta juttua: Spring Boottia sekä Thymeleafia. Näiden seikkojen perusteella antaisimme itsellemme työstä pisteitä akselilta **35-40p**.
