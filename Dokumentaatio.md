@@ -10,6 +10,8 @@ Spring Bootista löytyy suoraan tuki **Thymeleaf** view layerille. Käytimme sit
 * Thymeleafilla onnistui helposti _"master pagen"_ luominen (layout, jota käytetään kaikilla sivuilla ja josta löytyy perus kierrätettävät elementit kuten navigointi-valikko). JSP:llä master pagen luomisesta ei ole omaa kokemusta.
 * Thymeleafilla _"expression languagen"_ kirjoittaminen oli helppoa (esim. if-else lauseke, jolla näytetään joko login tai logout sen perusteella, onko käyttäjä kirjautunut). JSP:llä tästä ei ole juurikaan omaa kokemusta, mutta artikkeleiden perusteella se on huomattavasti jäljessä Thymeleafia.
 
+Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittelyjä sekä Bootstrappia.
+
 ## Sovelluksen ajaminen
 
 1. Asennetaan tarvittavat riippuvuudet Mavenilla (mvn install)
@@ -22,35 +24,51 @@ Spring Bootista löytyy suoraan tuki **Thymeleaf** view layerille. Käytimme sit
   * Sivupalkissa näytetään viiden uusimman postin otsikot
   * Login/Register linkit näytetään yläpalkissa mikäli käyttäjä ei ole kirjautunut sisään
 
-* Login
+* **Login**
   * Lomake blogiin kirjautumiseen
   * Kirjautunut käyttäjä tallennetaan **sessioniin**
   * Näyttää viestin kirjautumisen onnistuessa/epäonnistuessa
 
-* Register
+* **Register**
   * Lomake uuden käyttäjän luomiseen MySQL-kantaan
   * Perus validoinnit eli vähintään 4 merkkiä pitkä tunnus ja salasana
+  * Salasanat *hashataan* tietokantaan
   * Näyttää viestin rekisteröitymisen onnistuessa/epäonnistuessa
 
-* Logout
+* **Logout**
   * Kirjaa ulos käyttäjän
   * Näytetään vain jos käyttäjä on kirjautuneena sisään
 
-* View / Create / Edit / Delete Posts (CRUD operaatiot)
-  * Kirjautumaton käyttäjä voi **katsella** kaikkia posteja (Posts)
-  * Kirjautunut käyttäjä voi **luoda** uuden postin (Create Post), joka tallennetaan tietokantaan
-  * Kirjautunut käyttäjä voi **muokata**/**poistaa** vain _omia_ postejaan
+* **View / Create / Edit / Delete Posts** (**CRUD** operaatiot)
+  * Kirjautumaton käyttäjä voi **katsella** kaikkia posteja (Posts-sivu)
+  * Kirjautunut käyttäjä voi **luoda** uuden postin (Create Post-sivu), joka tallennetaan tietokantaan
+  * Kirjautunut käyttäjä voi **muokata**/**poistaa** vain _omia_ postejaan (Posts-sivu)
   * Luonti/muokkaus-lomakkeelta escapetaan HTML-tagit pois
 
-## Arkkitehtuuri
+## Sovelluksen arkkitehtuuri
 
-Controllers – hold the presentation (UI) logic – process user request (GET / POST / other), prepare data for the view and render the view (or redirect to another URL). Example: prepare and show the home page.
+**Controllers**
 
-Services – hold the business logic. Often just call some repository method. Example: create new post / show a post for deleting / delete post. Services may have several implementations: DB based or stub based.
+  * Sisältää logiikan UI:n esittämiseen
+  * Käsittelee käyttäjän lähettämät pyynnöt (GET / POST / jne.)
+  * Valmistelee esitettävän datan viewiä varten ja renderöi viewin (tai uudelleenohjaa toiseen URLiin)
+  * Esim: Valmistelee ja esittää Home-sivun
 
-Repositories – implement the database CRUD operations (create / read / edit / delete) in the database for certain entity class (model). Examples: find post by id / delete post by id. Often provided by the framework (not written by hand).
+**Services**
 
-Models (entity classes) – holds the data about the application data. Examples: user, post, tag, …
+  * Sisältää ns. "Business-logiikan"
+  * Kutsuu yleensä vain jonkin repositorion metodia
+  * Toteutimme servicet hyvän käytännön mukaan **rajapintoina** (interface), jolloin ne voidaan "mockata" testauksessa eikä varsinaista tietokantaa tarvitse käsitellä
+  * Esim: Luo uusi posti / editoi postia / poista posti
+
+**Repositories**
+  * Toteuttaa tietokannan CRUD operaatiot (create / read / edit / delete) tiettyä Entiteettiä kohden
+  * Näitä ei yleensä tehdä käsin, vaan ne tulevat frameworkiltä
+  * Esim: Hae kaikki postit kannasta uusimmasta vanhimpaan
+
+**Models**
+  * Pitävät sisällään tietoa sovelluksesta
+  * Esim: User, Post
 
 ## Tietokantayhteystaso
 
