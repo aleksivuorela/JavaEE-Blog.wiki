@@ -14,7 +14,7 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 
 ## Sovelluksen ajaminen
 
-1. Asennetaan tarvittavat riippuvuudet Mavenilla (mvn install)
+1. Asennetaan tarvittavat riippuvuudet Mavenilla (_mvn install_)
 2. Avataan sovelluksen **entry point**: _BlogApplication.java_ (src/main/java/blog) ja valitaan Run (CTRL+F11 Eclipsessä)
 
 ## Sovelluksen näkymät
@@ -58,7 +58,7 @@ Sovelluksen ulkoasu on hyvin simppeli ja tehty käyttäen perus CSS-määrittely
 
   * Sisältää ns. "Business-logiikan"
   * Kutsuu yleensä vain jonkin repositorion metodia
-  * Toteutimme servicet hyvän käytännön mukaan **rajapintoina** (interface), jolloin ne voidaan "mockata" testauksessa eikä varsinaista tietokantaa tarvitse käsitellä
+  * Toteutimme servicet hyvän käytännön mukaan **rajapintoina** (_interface_), jolloin ne voidaan _"mockata"_ testauksessa eikä varsinaista tietokantaa tarvitse käsitellä
   * Esim: Luo uusi posti / editoi postia / poista posti
 
 **Repositories**
